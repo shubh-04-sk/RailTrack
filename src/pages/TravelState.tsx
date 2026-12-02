@@ -5,8 +5,8 @@ import { Link } from "react-router";
 import { MdOutlineWatchLater } from "react-icons/md";
 import { FaRegCircleCheck } from "react-icons/fa6";
 import { IoCalendarNumber } from "react-icons/io5";
-import ConnectionCard from "@/components/ConnectionCard";
 import FavoriteStation from "@/components/FavoriteStation";
+import ImpactCard from "@/components/ImpactCard";
 
 const TravelState = () => {
   return (
@@ -79,7 +79,7 @@ const TravelState = () => {
 
           {/* <!-- Connection Types & Eco Impact --> */}
           <div>
-            <ConnectionCard />
+            <ImpactCard />
           </div>
         </div>
       </div>
