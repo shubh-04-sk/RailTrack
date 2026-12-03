@@ -2,6 +2,7 @@ import { Pencil, Trash2 } from "lucide-react";
 import type { SavedJourney } from "@/types/journey";
 import { IoMdCheckmark, IoMdStopwatch } from "react-icons/io";
 import { FaHourglassHalf } from "react-icons/fa";
+import { GrNotes } from "react-icons/gr";
 
 interface JourneyCardProps {
   journey: SavedJourney;
@@ -115,7 +116,6 @@ const JourneyCard = ({
           </div>
         </div>
 
-        {/* Journey Details */}
         <div className="mt-3.5 flex flex-wrap gap-2 text-xs">
           <span className="rounded-lg border border-slate-200 bg-slate-100 px-2.5 py-1 font-bold text-slate-700 flex gap-1">
             <IoMdStopwatch size={13} /> {journey.duration}
@@ -137,10 +137,10 @@ const JourneyCard = ({
           ))}
         </div>
 
-        {/* Notes */}
         <div className="mt-4 flex items-start justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50/80 p-3 text-xs">
-          <span className="font-medium text-slate-700">
-            📝 {journey.notes || "No notes added yet."}
+          <span className="font-medium text-slate-700 flex gap-2">
+            <GrNotes className="text-[#762437]" />
+            {journey.notes || "No notes added yet."}
           </span>
 
           <button
@@ -153,7 +153,6 @@ const JourneyCard = ({
         </div>
       </div>
 
-      {/* Card Actions */}
       <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3.5 text-xs">
         <button
           onClick={() => onToggleStatus(journey.id)}
