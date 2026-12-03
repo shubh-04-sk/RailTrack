@@ -21,7 +21,7 @@ function App() {
             <Route path="/" element={<Dashboard />} />
             <Route path="/my-journey" element={<MyJourney />} />
             <Route path="/plan-journey" element={<PlanJourney />} />
-            <Route path="travel-state" element={<TravelState />} />
+            <Route path="/travel-state" element={<TravelState />} />
             <Route path="*" element={<PageNotFound />} />
           </Routes>
         </main>

@@ -1,14 +1,32 @@
 import Card from "@/components/Card";
-import { Plus } from "lucide-react";
+import { Plus, TrainFront } from "lucide-react";
 import { Link } from "react-router";
 
 import { MdOutlineWatchLater } from "react-icons/md";
 import { FaRegCircleCheck } from "react-icons/fa6";
-import { IoCalendarNumber } from "react-icons/io5";
 import FavoriteStation from "@/components/FavoriteStation";
 import ImpactCard from "@/components/ImpactCard";
 
+import useLocalStorage from "@/hooks/useLocalStorage";
+import type { SavedJourney } from "@/types/journey";
+import { calculateTravelAnalytics } from "@/utils/travelAnalytics";
+import { LuCalendar } from "react-icons/lu";
+
 const TravelState = () => {
+  const [savedJourneys] = useLocalStorage<SavedJourney[]>(
+    "railtrack_saved_journeys",
+    []
+  );
+
+  const analytics = calculateTravelAnalytics(savedJourneys);
+
+  const formatDuration = (minutes: number) => {
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = minutes % 60;
+
+    return `${hours}h ${remainingMinutes}m`;
+  };
+
   return (
     <main className="flex-1 sh py-6">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8 space-y-6">
@@ -24,7 +42,7 @@ const TravelState = () => {
                 </span>
               </div>
               <p className="mt-1 text-xs sm:text-sm text-slate-500">
-                Computed in real time using vanilla JavaScript array reducers (
+                Computed in real time using TypeScript array reducers (
                 <code className="bg-slate-100 px-1 py-0.5 rounded text-[11px]">
                   .reduce()
                 </code>
@@ -49,37 +67,45 @@ const TravelState = () => {
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <Card
             title="Total Journeys"
-            number="2"
-            icon={<MdOutlineWatchLater />}
+            number={String(analytics.totalJourneys)}
+            icon={<TrainFront size={20} className=" text-[#902D41]" />}
             text="Logged Trips"
           />
+
           <Card
             title="Time on Rails"
-            number="1h 45m"
-            icon={<MdOutlineWatchLater />}
-            text="105 mins"
+            number={formatDuration(analytics.totalDuration)}
+            icon={<MdOutlineWatchLater size={20} className="text-yellow-500" />}
+            text={`${analytics.totalDuration} minutes`}
           />
+
           <Card
             title="Completed"
-            number="1"
-            icon={<FaRegCircleCheck />}
-            text="50%"
+            number={String(analytics.completedJourneys)}
+            icon={<FaRegCircleCheck size={20} className="text-green-500" />}
+            text={`${
+              analytics.totalJourneys
+                ? Math.round(
+                    (analytics.completedJourneys / analytics.totalJourneys) *
+                      100
+                  )
+                : 0
+            }% of journeys`}
           />
 
           <Card
             title="Planned Ahead"
-            number="1"
-            icon={<IoCalendarNumber />}
-            text="Upcoming"
+            number={String(analytics.plannedJourneys)}
+            icon={<LuCalendar size={20} className="text-blue-500 " />}
+            text="Upcoming journeys"
           />
         </div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <FavoriteStation />
+          <FavoriteStation journeys={savedJourneys} />
 
-          {/* <!-- Connection Types & Eco Impact --> */}
           <div>
-            <ImpactCard />
+            <ImpactCard journeys={savedJourneys} />
           </div>
         </div>
       </div>

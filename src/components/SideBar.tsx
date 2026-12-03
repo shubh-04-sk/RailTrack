@@ -5,8 +5,17 @@ import { AiOutlineHome } from "react-icons/ai";
 import { FaRegTrashAlt } from "react-icons/fa";
 
 import { NavLink } from "react-router";
+import useLocalStorage from "@/hooks/useLocalStorage";
+import type { SavedJourney } from "@/types/journey";
 
 const SideBar = () => {
+  const STORAGE_KEY = "railtrack_saved_journeys";
+
+  const [savedJourneys, setSavedJourneys] = useLocalStorage<SavedJourney[]>(
+    STORAGE_KEY,
+    []
+  );
+
   return (
     <aside className="hidden md:fixed md:inset-y-0 md:flex md:w-64 md:flex-col border-r border-slate-200/80 bg-white z-30">
       <div className="flex flex-1 flex-col overflow-y-auto pb-4 pt-5">
@@ -23,6 +32,24 @@ const SideBar = () => {
         </div>
 
         <nav className="mt-6 flex-1 space-y-1.5 px-3">
+          <NavLink
+            to="/"
+            className={({ isActive }) =>
+              `group flex items-center justify-between rounded-xl px-3 py-2.5 text-sm transition-all ${
+                isActive
+                  ? "bg-[#FDF2F4] text-[#902D41] font-bold shadow-xs"
+                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium"
+              }`
+            }
+          >
+            <div className="flex items-center">
+              <span className="mr-3 h-5 w-5 text-xl">
+                <AiOutlineHome />
+              </span>
+
+              <span>Dashboard</span>
+            </div>
+          </NavLink>
           <NavLink
             to="/plan-journey"
             className={({ isActive }) =>
@@ -60,7 +87,7 @@ const SideBar = () => {
               <span>My Journeys</span>
             </div>
             <span className="ml-auto rounded-full bg-primary-50  border border-primary-200 px-2 py-0.5 text-xs font-extrabold bg-[#f6d2d9] text-[#942B43]">
-              2
+              {savedJourneys.length}
             </span>
           </NavLink>
 
@@ -80,26 +107,6 @@ const SideBar = () => {
               </span>
 
               <span>Travel Stats</span>
-            </div>
-          </NavLink>
-
-          <NavLink
-            to="/"
-            className={({ isActive }) =>
-              `group flex items-center justify-between rounded-xl px-3 py-2.5 text-sm transition-all ${
-                isActive
-                  ? "bg-[#FDF2F4] text-[#902D41] font-bold shadow-xs"
-                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium"
-              }`
-            }
-          >
-            <div className="flex items-center">
-              {/* <span className="text-slate-400 group-hover:text-slate-600 mr-3 h-5 w-5 text-xl"> */}
-              <span className="mr-3 h-5 w-5 text-xl">
-                <AiOutlineHome />
-              </span>
-
-              <span>Dashboard</span>
             </div>
           </NavLink>
         </nav>

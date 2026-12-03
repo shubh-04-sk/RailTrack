@@ -1,7 +1,16 @@
+import useLocalStorage from "@/hooks/useLocalStorage";
+import type { SavedJourney } from "@/types/journey";
 import { Plus } from "lucide-react";
 import { Link } from "react-router";
 
 const Navbar = () => {
+  const STORAGE_KEY = "railtrack_saved_journeys";
+
+  const [savedJourneys, setSavedJourneys] = useLocalStorage<SavedJourney[]>(
+    STORAGE_KEY,
+    []
+  );
+
   return (
     <nav className="flex min-h-20 w-full shrink-0 items-center justify-between gap-4 border-b border-gray-300 bg-white px-4 sm:px-6 lg:px-10">
       <div className="flex min-w-0 flex-col justify-center gap-1">
@@ -25,7 +34,7 @@ const Navbar = () => {
           </span>
 
           <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-emerald-200 px-1.5 text-xs font-bold text-emerald-800">
-            2
+            {savedJourneys.length}
           </span>
         </div>
 
