@@ -113,7 +113,18 @@ const SideBar = () => {
       </div>
 
       <div className="flex w-full border-t border-slate-200/80 p-4 bg-slate-50/50">
-        <button className="group flex w-full items-center text-xs font-medium text-slate-400 hover:text-red-600 transition px-1 py-1">
+        <button
+          onClick={() => {
+            const confirmReset = window.confirm(
+              "Are you sure you want to delete all saved journeys?"
+            );
+
+            if (confirmReset) {
+              setSavedJourneys([]);
+            }
+          }}
+          className="group flex w-full items-center text-xs font-medium text-slate-400 hover:text-red-600 transition px-1 py-1"
+        >
           <span className="mr-2 h-4 w-4 text-slate-400 group-hover:text-red-600 transition-colors text-[15px]">
             <FaRegTrashAlt />
           </span>
