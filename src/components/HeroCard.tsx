@@ -1,10 +1,20 @@
 import { Link } from "react-router";
 import { IoSearch } from "react-icons/io5";
 import { GoDotFill } from "react-icons/go";
+import useLocalStorage from "@/hooks/useLocalStorage";
+import type { SavedJourney } from "@/types/journey";
+import { calculateTravelAnalytics } from "@/utils/travelAnalytics";
 
 const HeroCard = () => {
+  const [savedJourneys] = useLocalStorage<SavedJourney[]>(
+    "railtrack_saved_journeys",
+    []
+  );
+
+  const analytics = calculateTravelAnalytics(savedJourneys);
+
   return (
-    <div className="relative overflow-hidden rounded-3xl  from-primary-800 via-primary to-primary-light p-7 sm:p-9 text-white shadow-xl bg-[#902D41]">
+    <div className="relative overflow-hidden rounded-3xl   p-7 sm:p-9 text-white shadow-xl bg-[#902D41]">
       <div className="pointer-events-none absolute -right-12 -bottom-16 h-64 w-64 rounded-full bg-[#902D41] blur-2xl"></div>
       <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
         <div className="max-w-2xl">
@@ -37,7 +47,7 @@ const HeroCard = () => {
             to="/my-journey"
             className="inline-flex items-center gap-2 rounded-xl bg-white/15 border border-white/30 px-5 py-3 text-sm font-bold text-white backdrop-blur-sm transition-all duration-200 hover:bg-white/25 active:scale-95"
           >
-            <span>My Trips (2)</span>
+            <span>My Trips {analytics.totalJourneys}</span>
           </Link>
         </div>
       </div>
