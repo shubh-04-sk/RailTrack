@@ -3,6 +3,7 @@ import type { SavedJourney } from "@/types/journey";
 import { IoMdCheckmark, IoMdStopwatch } from "react-icons/io";
 import { FaHourglassHalf } from "react-icons/fa";
 import { GrNotes } from "react-icons/gr";
+import { LuMoveRight } from "react-icons/lu";
 
 interface JourneyCardProps {
   journey: SavedJourney;
@@ -49,9 +50,11 @@ const JourneyCard = ({
               Route
             </span>
 
-            <h3 className="text-lg font-extrabold text-slate-900">
+            <h3 className="text-lg font-extrabold text-slate-900 flex gap-2">
               {journey.fromStation}
-              <span className="px-2 font-light text-[#902D41]">→</span>
+              <span className="px-2 font-light text-[#902D41] ">
+                <LuMoveRight size={25} />
+              </span>
               {journey.toStation}
             </h3>
           </div>
@@ -118,7 +121,7 @@ const JourneyCard = ({
 
         <div className="mt-3.5 flex flex-wrap gap-2 text-xs">
           <span className="rounded-lg border border-slate-200 bg-slate-100 px-2.5 py-1 font-bold text-slate-700 flex gap-1">
-            <IoMdStopwatch size={13} /> {journey.duration}
+            <IoMdStopwatch size={13} /> {journey.durationMinutes} min
           </span>
 
           <span className="rounded-lg border border-slate-200 bg-slate-100 px-2.5 py-1 text-slate-600">
